@@ -1,59 +1,10 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>人格與伴侶相容性 · 分段填答版</title>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>人格與伴侶相容性 · 整合版</title>
 <style>
 :root{color-scheme:light;--ink:#20354d;--muted:#526477;--accent:#294f79;--line:#d6e0ea;--bg:#eff4f9}*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,"Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink)}main{max-width:780px;margin:auto;padding:16px 14px 115px}h1{font-size:22px;margin:0}h2{font-size:21px;line-height:1.4;margin:9px 0 12px}p{margin:8px 0}small,.muted{color:var(--muted);font-size:13px}details{margin:8px 0}summary{cursor:pointer;color:var(--accent)}article,section{background:white;border:1px solid var(--line);padding:16px;border-radius:13px;margin:12px 0}progress{width:100%;height:10px;accent-color:var(--accent)}.options{display:grid;grid-template-columns:1fr 1fr;gap:6px}.opt{display:flex;align-items:center;gap:7px;padding:8px 10px;min-height:44px;border:1px solid #bacbdc;border-radius:8px;cursor:pointer;overflow-wrap:anywhere}.opt input{flex-shrink:0;margin:0;accent-color:var(--accent);width:18px;height:18px}.opt:has(input:checked){background:#e0edfa;border-color:var(--accent)}.wide{grid-column:1/-1}.special{background:#f7f9fc}button,input,textarea{font:inherit}button{border:1px solid #aabed0;border-radius:9px;background:white;padding:10px 12px;color:var(--ink);cursor:pointer;min-height:44px}button.primary{background:var(--accent);color:white}button:disabled{opacity:.45;cursor:default}button[hidden]{display:none!important}textarea{display:block;width:100%;padding:9px;border-radius:8px;border:1px solid #aabed0;min-height:76px}nav{display:flex;gap:8px;flex-wrap:wrap}.fixed{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 14px #20354d15}.fixed nav{max-width:780px;margin:auto;flex-wrap:nowrap}.fixed #prev{flex:0 0 28%}.fixed #next,.fixed #export{flex:1}.guide{font-size:14px;color:var(--muted);margin:6px 0}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tools input[type=number]{width:80px}.source{font-size:12px;color:var(--muted)}.source-detail{margin-top:14px;color:var(--muted);font-size:12px}.source-detail summary{font-size:12px}.error{color:#9b2933}.smallbutton{font-size:14px}.top{display:flex;justify-content:space-between;gap:10px;align-items:center}.top small{white-space:nowrap}@media(max-width:420px){main{padding:10px 9px 110px}article,section{padding:12px}h1{font-size:19px}h2{font-size:19px}.opt{font-size:15px;padding:7px 8px;min-height:42px}.guide{font-size:13px}}@media print{.fixed,.tools,button{display:none}main{padding:0}body{background:white}}
-#repeatDownload ol{list-style:none;padding:0!important;margin:20px 0}#repeatDownload li{padding:18px 0;border-top:1px solid var(--line);line-height:1.65}#repeatDownload li>strong{display:block;font-size:18px;margin-bottom:12px}#repeatDownload p{margin:12px 0}#repeatDownload details{padding:12px;background:#f3f6fa;border-radius:9px;margin:16px 0}#repeatDownload .path{padding:10px 0;border-bottom:1px solid var(--line)}#repeatDownload .path b{display:block;margin-bottom:4px}#repeatDownload textarea{min-height:190px;line-height:1.6}#repeatDownload button{margin-top:10px}#repeatDownload h2{line-height:1.55}
-#unitDashboard[hidden],#panel[hidden],#nicknameGate[hidden]{display:none!important}
-.stage-intro{font-size:14px;color:var(--muted);line-height:1.55}
-.stage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0}
-.stage-tab{display:flex;flex-direction:column;gap:5px;justify-content:space-between;text-align:left;border:1px solid var(--line);background:#f7fafd;padding:12px;border-radius:13px;min-height:96px;font-size:14px;line-height:1.3}
-.stage-tab[aria-selected="true"]{background:#e4edf9;border:2px solid var(--accent);padding:11px}
-.stage-num{font-size:12px;color:var(--muted);font-weight:650}
-.stage-progress{font-size:12px;color:var(--muted)}
-.stage-tab b{font-size:14px}
-.unit-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
-.unit-card{text-align:left;padding:11px 12px;border-radius:12px;background:white;border:1px solid var(--line);display:flex;gap:7px;flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:110px}
-.unit-card.complete{border-color:#99beab;background:#eff8f1}
-.unit-card.complete .unit-state{color:#267048}
-.unit-card strong{font-size:15px}
-.unit-state{color:var(--muted);font-size:12px}
-.unit-bar{height:7px;border-radius:99px;background:#e1e8ee;width:100%;overflow:hidden}
-.unit-bar i{display:block;height:100%;background:#3e8c74;border-radius:99px}
-#dashboardActions{display:flex;flex-wrap:wrap;gap:9px}
-#dashboardActions button{flex:1}
-#unitHeader{font-size:13px;color:var(--muted)}
-.unitNav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
-.unitNav button{min-height:36px;padding:6px 10px;font-size:13px}
-#dashboardHint{font-size:13px;color:var(--muted);margin-top:10px}
-@media(max-width:420px){
-  .stage-grid{gap:5px}
-  .stage-tab{min-height:103px;padding:9px 7px}
-  .stage-tab[aria-selected="true"]{padding:8px 6px}
-  .stage-tab b{font-size:12px}
-  .stage-progress{font-size:11px}
-  .unit-list{gap:7px}
-  .unit-card{min-height:105px;padding:9px}
-  .unit-card strong{font-size:14px}
-  #dashboardActions button{flex:1 1 100%}
-}
-@media print{#unitDashboard,.unitNav{display:none!important}}
-</style></head><body><main><div class="top"><h1>人格與伴侶相容性</h1><small>V6.3 · 分階段填答</small></div>
+#repeatDownload ol{list-style:none;padding:0!important;margin:20px 0}#repeatDownload li{padding:18px 0;border-top:1px solid var(--line);line-height:1.65}#repeatDownload li>strong{display:block;font-size:18px;margin-bottom:12px}#repeatDownload p{margin:12px 0}#repeatDownload details{padding:12px;background:#f3f6fa;border-radius:9px;margin:16px 0}#repeatDownload .path{padding:10px 0;border-bottom:1px solid var(--line)}#repeatDownload .path b{display:block;margin-bottom:4px}#repeatDownload textarea{min-height:190px;line-height:1.6}#repeatDownload button{margin-top:10px}#repeatDownload h2{line-height:1.55}</style></head><body><main><div class="top"><h1>人格與伴侶相容性</h1><small>生活相容性 V6.3</small></div>
 <details><summary>施測說明、來源與隱私</summary><p>本版包含 IPIP-NEO-120、自尊量表、OEJTS 1.2 人格傾向、IPIP 關係不安與生活相容性探索題；新增家庭、金錢、成癮風險、健康、社群、搬遷、身體界線與關係安全40題。繁中翻譯與整體整合版尚未經過正式驗證，非診斷、無人口常模、不能預測配對成功率。</p><p>請依實際經驗回答；敏感問題可選不適用或不願回答。答案只保存在本裝置的瀏覽器，匯出後由你自行決定是否分享。網站不會上傳答案。舊版的原始儲存資料不會被覆蓋；此版會自動沿用先前已完成的題目（舊版424題、463題都支援）；以前全答完的人只需補答40題。可匯入舊版 HTML 初步結果或 JSON 備份。</p><p class="source">IPIP-NEO-120：Johnson (2014)，doi:10.1016/j.jrp.2014.05.003；官方公有領域題庫。Rosenberg (1965), Society and the Adolescent Self-Image；University of Maryland 公有領域聲明。兩者採本版繁中直譯。OEJTS 1.2 © Eric Jorgenson (2015)，原量表與本版32題繁中改編採 CC BY-NC-SA 4.0，僅非商業用途，詳見 https://creativecommons.org/licenses/by-nc-sa/4.0/；此非官方 MBTI。IPIP 關係不安題亦為公有領域，繁中直譯未驗證。</p></details>
-<section id="nicknameGate"><h2>請輸入你的暱稱（必填）</h2><p>不必使用真實姓名。暱稱將顯示於結果及下載檔名。</p><input id="nicknameInput" maxlength="30" autocomplete="nickname" placeholder="你的暱稱" style="width:100%;padding:12px"><button id="nicknameStart" class="primary" style="width:100%;margin-top:10px">開始／繼續測驗</button><p id="nicknameError" role="alert"></p></section><section id="unitDashboard" hidden>
-  <h2>你的測驗進度</h2>
-  <p class="stage-intro">可一路連續回答503題；短單元只是進度標記，不會強制跳回總覽。需要休息或跳到其他主題時，再自行點選總覽。答案會自動保存。</p>
-  <p id="overallSummary" aria-live="polite"></p>
-  <progress id="overallMeter" max="503" value="0"></progress>
-  <div id="stageTabs" class="stage-grid" role="tablist" aria-label="選擇測驗階段"></div>
-  <h3 id="unitListTitle"></h3>
-  <div id="unitList" class="unit-list"></div>
-  <div id="dashboardActions">
-    <button id="dashboardContinue" class="primary">繼續未完成的單元</button>
-    <button id="dashboardExport" hidden>下載初步測驗結果</button>
-  </div>
-  <p id="dashboardHint">每個短單元約10–16題，但按「下一題」會直接繼續；不需要每單元重新進入。</p>
-</section>
-<article id="panel"><div class="unitNav"><button id="toDashboard" type="button">‹ 回單元總覽</button><span id="unitHeader"></span></div><div id="progress" aria-live="polite"></div><progress id="meter"></progress><div id="question"><p>若看見此文字，瀏覽器未執行 JavaScript。</p></div></article>
+<section id="nicknameGate"><h2>請輸入你的暱稱（必填）</h2><p>不必使用真實姓名。暱稱將顯示於結果及下載檔名。</p><input id="nicknameInput" maxlength="30" autocomplete="nickname" placeholder="你的暱稱" style="width:100%;padding:12px"><button id="nicknameStart" class="primary" style="width:100%;margin-top:10px">開始／繼續測驗</button><p id="nicknameError" role="alert"></p></section><article id="panel"><div id="progress" aria-live="polite"></div><progress id="meter"></progress><div id="question"><p>若看見此文字，瀏覽器未執行 JavaScript。</p></div></article>
 <section id="repeatDownload" hidden><h2>完成初步問卷！接下來請完成三個步驟</h2><p><strong>注意：目前下載的是初步測驗資料，不是最終分析報告。</strong></p><ol style="padding-left:24px"><li><strong>步驟 1｜下載初步測驗結果</strong><p>請儲存下方 HTML 檔案，保留完整內容。</p><button id="downloadAgain" class="primary" style="width:100%">下載初步測驗結果（可重複下載）</button><details open><summary>下載後去哪裡找檔案？</summary><div class="path"><b>iPhone</b>檔案 App → iCloud Drive → 下載項目<br><br>或<br><br>檔案 App → 我的 iPhone → 下載項目</div><div class="path"><b>Android</b>檔案管理員 → 下載（Download）</div><div class="path"><b>Windows／macOS</b>下載項目（Downloads）</div><small>實際位置依瀏覽器設定而異；找不到時可查看最近項目或瀏覽器下載紀錄。</small></details></li><li><strong>步驟 2｜將 HTML 檔案上傳給 AI</strong><p>開啟 ChatGPT 等支援檔案上傳的 AI。<br><br>附加剛下載的 HTML 檔案。<br><br>複製下方指令，與檔案一起傳送。</p><textarea id="aiPrompt" readonly rows="9">請完整讀取我上傳的初步人格與伴侶相容性結果 HTML，遵守其中 R4.2 唯一分析協定。先看完全部作答與內嵌分數，再一次提出最多20個必要補充問題（可略過）；我答覆一次後立即生成可下載、圖文並茂的最終個人分析 HTML，不再追問。首頁請比照成熟 MBTI 網站的易讀格式：直接顯示 OEJTS 四字母性格傾向（但清楚標註非官方 MBTI）、五大人格圖表、情感需求、優勢與盲點、日常壓力及理想伴侶條件。19章深入解讀及全部原始答題放在可展開區，不要讓讀者先看到一大堆分析文字。所有章節、圖表與特質說明不要在段落最後反覆加「僅供參考、無法判定、非官方、不是診斷」等制式免責句；整體限制只在報告最後集中交代一次，確實缺資料則在該項明確說明。不要捏造分數、經歷或配對成功率。若補充問題跳過，直接產出報告。 輸出前務必逐章檢查19章是否完整結束、可見分析與內嵌JSON一致，不能在分號中途斷句；低分圖表與作答集中應有中性標籤；睡眠時段/時數要核對，重疊時間不可直接相加。</textarea><button id="copyPrompt">複製 AI 分析指令</button><p id="copyStatus" role="status"></p></li><li><strong>步驟 3｜完成 AI 追問並取得最終報告</strong><p>一次回答 AI 列出的全部補充問題；可跳過不想回答的題目。AI 收到回答後應直接產出最終報告，不再追問。<br><br>確認分析內容，下載並保存最終個人報告。</p><p><strong>想比較兩個人是否適合交往？</strong></p><p>在雙方同意後，將兩份最終個人報告一起上傳給 AI，進行雙人分析。</p></li></ol><p class="muted">測驗結果含私人資訊，請自行決定分享對象。AI 分析並非心理診斷，也不能保證關係結果。</p></section><section><div class="tools"><button id="backup" class="smallbutton">備份進度</button><label for="restore">匯入進度或舊版結果（JSON／HTML）</label><input id="restore" type="file" accept=".json,.html,application/json,text/html"><button id="reset" class="smallbutton">清除作答</button></div><div class="tools" style="margin-top:8px"><label for="jump">跳到題號</label><input type="number" id="jump" min="1"><button id="go" class="smallbutton">前往</button><button id="resume" class="smallbutton">繼續未答題</button></div><p id="notice" class="muted" role="status"></p></section></main>
 <div class="fixed"><nav><button id="prev">上一題</button><button id="next" class="primary">下一題</button><button id="export" class="primary" hidden>下載初步測驗結果</button></nav></div>
 <script>
@@ -62,64 +13,6 @@ const $=id=>document.getElementById(id), STORAGE="relationship-v6-"+HASH, LIFE_P
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const special=["X","Y","Z"],letterCodes="ABCDEFG";
 let A={},N={},pos=0,RID=newID(),nickname="",ARCHIVED=[];
-
-const STAGES=[
-  {id:"self",name:"基礎人格與成長",short:"人格與成長",modules:["人格","自尊","思考偏好","童年家庭","青少年","依附探索","情緒調節","榮格類型","IPIP關係不安"]},
-  {id:"daily",name:"生活與資源需求",short:"生活資源",modules:["生活作息","時間供需","核心價值","關係需求","共同生活","生活細節","家庭介入與親屬界線","債務與財務責任","健康與長期照顧","數位隱私與社群界線","搬遷與遠距協商"]},
-  {id:"relation",name:"親密關係與安全界線",short:"親密與界線",modules:["關係經驗與能力","衝突情境","壓力實際行為","成長實際經驗","吸引力","變動及證據","互動修復","成癮與生活風險","親密需求與身體自主","關係安全與控制界線"]}
-];
-const UNIT_LABELS={"人格":"五大人格","自尊":"自尊與自我價值","思考偏好":"思考及決策","童年家庭":"童年與家庭","青少年":"青少年經驗","依附探索":"親密依附","情緒調節":"情緒調節","榮格類型":"人格類型傾向","IPIP關係不安":"關係不安","生活作息":"作息與時間","時間供需":"相處時間供需","核心價值":"核心價值","關係需求":"情感需求","共同生活":"共同生活規劃","生活細節":"日常生活細節","家庭介入與親屬界線":"親屬與家庭界線","債務與財務責任":"金錢與債務","健康與長期照顧":"健康與照顧","數位隱私與社群界線":"社群與隱私","搬遷與遠距協商":"遠距與搬遷","關係經驗與能力":"關係經驗","衝突情境":"衝突情境","壓力實際行為":"高壓實際反應","成長實際經驗":"成長經驗","吸引力":"吸引與親密感","變動及證據":"改變與驗證","互動修復":"溝通與修復","成癮與生活風險":"生活風險與成癮","親密需求與身體自主":"身體自主與親密","關係安全與控制界線":"關係安全界線"};
-const UNITS=(()=>{
-  const out=[];
-  for(let i=0;i<Q.length;){
-    let j=i+1;while(j<Q.length&&Q[j].module===Q[i].module)j++;
-    const count=j-i,parts=Math.ceil(count/16),chunk=Math.ceil(count/parts),stage=STAGES.findIndex(s=>s.modules.includes(Q[i].module));
-    if(stage<0)throw Error("未分類的題目模組："+Q[i].module);
-    for(let a=i,p=0;a<j;a+=chunk,p++){
-      const end=Math.min(j,a+chunk);
-      out.push({key:"U"+out.length,stage,mod:Q[i].module,begin:a,end,label:UNIT_LABELS[Q[i].module]+(parts>1?" "+(p+1)+"/"+parts:"")});
-    }
-    i=j;
-  }
-  return out;
-})();
-let dashboardMode=true,activePhase=0;
-const unitAt=n=>UNITS.find(u=>n>=u.begin&&n<u.end);
-const firstPendingByStage=()=>{for(let phase=0;phase<STAGES.length;phase++){for(const u of UNITS.filter(x=>x.stage===phase)){for(let i=u.begin;i<u.end;i++){if(!valid(Q[i],A[Q[i].id]))return i;}}}return TOTAL;};
-const unitCompleted=u=>Q.slice(u.begin,u.end).filter(q=>valid(q,A[q.id])).length;
-const stageCompleted=i=>{const us=UNITS.filter(u=>u.stage===i);return us.reduce((a,u)=>a+unitCompleted(u),0)};
-const stageTotal=i=>UNITS.filter(u=>u.stage===i).reduce((a,u)=>a+u.end-u.begin,0);
-function renderDashboard(){
-  const c=count(),pct=Math.round(c/TOTAL*100);
-  $("overallSummary").textContent="完成 "+c+" / "+TOTAL+" 題（"+pct+"%）";
-  $("overallMeter").value=c;$("overallMeter").max=TOTAL;
-  $("stageTabs").innerHTML=STAGES.map((s,i)=>'<button type="button" class="stage-tab" data-phase="'+i+'" role="tab" aria-selected="'+(i===activePhase)+'"><span class="stage-num">第 '+(i+1)+' 階段</span><b>'+esc(s.short)+'</b><span class="stage-progress">'+stageCompleted(i)+' / '+stageTotal(i)+' 題</span></button>').join("");
-  $("unitListTitle").textContent=STAGES[activePhase].name+" · 單元清單";
-  $("unitList").innerHTML=UNITS.filter(u=>u.stage===activePhase).map(u=>{
-    const done=unitCompleted(u),total=u.end-u.begin,complete=done===total;
-    return '<button class="unit-card '+(complete?'complete':'')+'" type="button" data-unit="'+u.key+'"><strong>'+esc(u.label)+'</strong><span class="unit-state">'+(complete?'✓ 已完成':done===0?'尚未開始':'已答 '+done+' / '+total+' 題')+'</span><span class="unit-bar"><i style="width:'+(done/total*100).toFixed(1)+'%"></i></span></button>';
-  }).join("");
-  // The UI may be used offline. No network requests, no data uploads.
-  ($("stageTabs").querySelectorAll?.("[data-phase]")||[]).forEach(button=>button.onclick=()=>{activePhase=Number(button.dataset.phase);renderDashboard()});
-  ($("unitList").querySelectorAll?.("[data-unit]")||[]).forEach(button=>button.onclick=()=>{
-    const unit=UNITS.find(u=>u.key===button.dataset.unit);if(!unit)return;
-    const missing=Q.findIndex((q,i)=>i>=unit.begin&&i<unit.end&&!valid(q,A[q.id]));
-    dashboardMode=false;move(missing>=0?missing:unit.begin);
-  });
-  $("dashboardContinue").hidden=c===TOTAL;
-  $("dashboardExport").hidden=c!==TOTAL;
-  $("dashboardHint").textContent=c===TOTAL?"全部完成，可以重新檢視各單元或下載初步報告。":"答案都已保存在本機；短單元可分次完成，敏感題可選不願回答。";
-}
-function openDashboard(){dashboardMode=true;save();render();if(typeof window!=="undefined")window.scrollTo(0,0)}
-function openResume(){
-  if(count()===TOTAL){openDashboard();return}
-  const n=firstPendingByStage();
-  const unit=unitAt(n);
-  if(unit)activePhase=unit.stage;
-  dashboardMode=false;
-  move(n);
-}
-
 function newID(){return "R-"+(typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+"-"+Math.random().toString(36).slice(2))}
 function valid(q,a,notes=N){return Array.isArray(a)&&a.length>0&&new Set(a).size===a.length&&a.every(k=>k==="OTHER"||Object.hasOwn(q.options,k))&&(q.multi||a.length===1)&&(!a.some(k=>special.includes(k))||a.length===1)&&(!a.includes("OTHER")||Boolean(notes[q.id]?.trim()))}
 function count(){return Q.filter(q=>valid(q,A[q.id])).length}
@@ -159,18 +52,8 @@ function parseImport(text){
   return JSON.parse(m[1]);
 }
 
-function setProgress(){let c=count();$("repeatDownload").hidden=c!==TOTAL;$("progress").textContent="已完成 "+c+"/"+TOTAL+" · "+(pos<TOTAL?"第 "+(pos+1)+" 題":"作答總覽");$("meter").max=TOTAL;$("meter").value=c;$("prev").disabled=pos===0;$("next").hidden=pos===TOTAL;$("next").textContent="下一題";$("export").hidden=!(pos===TOTAL&&c===TOTAL);$("jump").max=TOTAL}
-function render(){const gate=!nickname;
-  $("nicknameGate").hidden=!gate;
-  $("unitDashboard").hidden=gate||!dashboardMode;
-  $("panel").hidden=gate||dashboardMode;
-  document.querySelectorAll(".fixed").forEach(e=>e.hidden=gate||dashboardMode);
-  setProgress();
-  if(gate){$("repeatDownload").hidden=true;return;}
-  if(dashboardMode){renderDashboard();return;}
-  if(pos===TOTAL){$("question").innerHTML=count()===TOTAL?"<h2>全部完成</h2><p>你已完成整合問卷。請依下方三步驟取得最終 AI 分析報告。</p>":"<h2>尚有未回答題目</h2><p>請點選「繼續未答題」。</p>";return}
-const unit=unitAt(pos);
-if(unit){$("unitHeader").textContent=unit.label+" · "+(pos-unit.begin+1)+"/"+(unit.end-unit.begin)+" 題";}
+function setProgress(){let c=count();$("repeatDownload").hidden=c!==TOTAL;$("progress").textContent="已完成 "+c+"/"+TOTAL+" · "+(pos<TOTAL?"第 "+(pos+1)+" 題":"作答總覽");$("meter").max=TOTAL;$("meter").value=c;$("prev").disabled=pos===0;$("next").hidden=pos===TOTAL;$("export").hidden=!(pos===TOTAL&&c===TOTAL);$("jump").max=TOTAL}
+function render(){const gate=!nickname; $("nicknameGate").hidden=!gate;$("panel").hidden=gate;document.querySelectorAll(".fixed").forEach(e=>e.hidden=gate);setProgress();if(gate){$("repeatDownload").hidden=true;return;}if(pos===TOTAL){$("question").innerHTML=count()===TOTAL?"<h2>全部完成</h2><p>你已完成整合問卷。請依下方三步驟取得最終 AI 分析報告。</p>":"<h2>尚有未回答題目</h2><p>請點選「繼續未答題」。</p>";return}
 const q=Q[pos], ordered=q.scale==="oejts"||q.key!==undefined||/\/[LFI]$/.test(q.tag)||q.options.A==="不重要"||q.options.A==="一定要";const options={...q.options,OTHER:"其他：自由填寫"};
 const guideVisible=(q=>{
   if(q.scale==="living_compatibility"){
@@ -192,21 +75,10 @@ function update(el){let a=[...document.querySelectorAll('[name=choice]:checked')
 document.querySelectorAll('[name=choice]').forEach(el=>el.onchange=()=>update(el));$("note").oninput=e=>{N[q.id]=e.target.value;update(null)};
 }
 function move(n){pos=Math.max(0,Math.min(TOTAL,n));save();render();if(typeof window!=="undefined")window.scrollTo(0,0)}
-// Short-unit boundaries are only milestones: never force the respondent back to the dashboard.
-$("prev").onclick=()=>move(pos-1);
-$("next").onclick=()=>{
-  if(pos>=TOTAL||!valid(Q[pos],A[Q[pos].id]))return;
-  if(pos<TOTAL-1){move(pos+1);return;}
-  // Starting in a later module should not strand earlier unanswered questions.
-  // Wrap once through the original Q order; finish only after all 503 are valid.
-  if(count()<TOTAL){const pending=firstMissing();move(pending<TOTAL?pending:TOTAL);}
-  else move(TOTAL);
-};
-$("resume").onclick=()=>openResume();$("dashboardContinue").onclick=()=>openResume();$("toDashboard").onclick=()=>openDashboard();
-$("dashboardExport").onclick=()=>{if(count()===TOTAL)$("downloadAgain").click()};$("go").onclick=()=>{let n=Number($("jump").value);if(Number.isInteger(n)&&n>=1&&n<=TOTAL){dashboardMode=false;move(n-1)}};
+$("prev").onclick=()=>move(pos-1);$("next").onclick=()=>{if(pos<TOTAL&&valid(Q[pos],A[Q[pos].id]))move(pos+1)};$("resume").onclick=()=>move(firstMissing());$("go").onclick=()=>{let n=Number($("jump").value);if(Number.isInteger(n)&&n>=1&&n<=TOTAL)move(n-1)};
 function safeName(){return nickname.replace(/[\\/:*?"<>|\x00-\x1f]/g,"_").trim()||"受測者"}
 function download(name,data,type){let a=document.createElement("a"),url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000)}
-$("backup").onclick=()=>download(safeName()+"的問卷進度備份.json",JSON.stringify(snapshot()),"application/json;charset=utf-8");$("restore").onchange=async e=>{try{const r=importData(parseImport(await e.target.files[0].text()));save();render();$("notice").textContent="成功沿用 "+r.carried+" 題，還需 "+r.remaining+" 題。"}catch(err){$("notice").textContent="匯入失敗："+err.message}e.target.value=""};$("reset").onclick=()=>{if(confirm("確定清除本版全部作答？此操作無法復原。")){A={};N={};ARCHIVED=[];RID=newID();nickname="";dashboardMode=true;move(0)}};
+$("backup").onclick=()=>download(safeName()+"的問卷進度備份.json",JSON.stringify(snapshot()),"application/json;charset=utf-8");$("restore").onchange=async e=>{try{const r=importData(parseImport(await e.target.files[0].text()));save();render();$("notice").textContent="成功沿用 "+r.carried+" 題，還需 "+r.remaining+" 題。"}catch(err){$("notice").textContent="匯入失敗："+err.message}e.target.value=""};$("reset").onclick=()=>{if(confirm("確定清除本版全部作答？此操作無法復原。")){A={};N={};ARCHIVED=[];RID=newID();nickname="";move(0)}};
 const FACET_NAMES={"N1": "焦慮", "N2": "易怒", "N3": "低落", "N4": "自我意識", "N5": "放縱", "N6": "壓力脆弱性", "E1": "友善", "E2": "合群", "E3": "主導", "E4": "活躍", "E5": "刺激尋求", "E6": "正向情緒", "O1": "想像", "O2": "美感", "O3": "情緒感受", "O4": "冒險求新", "O5": "求知", "O6": "觀念開放", "A1": "信任", "A2": "坦誠", "A3": "利他", "A4": "合作", "A5": "謙遜", "A6": "同理", "C1": "自我效能", "C2": "秩序", "C3": "責任", "C4": "成就努力", "C5": "自律", "C6": "審慎"};
 function scored(items,max){const vals=items.map(q=>{const k=A[q.id]?.[0],v=letterCodes.indexOf(k)+1;if(!v||v>max||!valid(q,A[q.id]))return null;return q.key===-1?max+1-v:v});const ok=vals.filter(v=>v!==null);return {valid:ok.length,total:items.length,raw:ok.length===items.length?ok.reduce((a,b)=>a+b,0):null}}
 
@@ -302,5 +174,5 @@ return '<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="vi
 
 }
 $("export").onclick=()=>{try{download(safeName()+"的初步測驗結果_請傳送給AI進行最終分析.html",makeReport(),"text/html;charset=utf-8")}catch(e){$("notice").textContent=e.message}};
-$("nicknameStart").onclick=()=>{const n=$("nicknameInput").value.trim();if(!n){$("nicknameError").textContent="請先輸入暱稱。";return;}nickname=n.slice(0,30);dashboardMode=true;const u=unitAt(firstPendingByStage());if(u)activePhase=u.stage;save();render()};$("copyPrompt").onclick=async()=>{try{await navigator.clipboard.writeText($("aiPrompt").value);$("copyStatus").textContent="已複製指令。"}catch(e){$("aiPrompt").select();$("copyStatus").textContent="請長按文字手動複製。"}};$("downloadAgain").onclick=$("export").onclick;try{const d=localStorage.getItem(STORAGE);if(d)load(JSON.parse(d));else{const prior=[LIFE_PREV_STORAGE,PREV_STORAGE,OLD_STORAGE].map(k=>{try{const raw=localStorage.getItem(k);if(!raw)return null;const x=JSON.parse(raw);return {x,covered:Object.keys(x.answers||{}).length}}catch(e){return null}}).filter(Boolean).sort((a,b)=>b.covered-a.covered)[0];if(prior){const r=importData(prior.x);save();$("notice").textContent="已保留之前 "+r.carried+" 題答案，還有 "+r.remaining+" 題未答。";}}}catch(e){$("notice").textContent="進度讀取失敗："+e.message}const initialUnit=unitAt(firstPendingByStage());if(initialUnit)activePhase=initialUnit.stage;dashboardMode=true;render();
+$("nicknameStart").onclick=()=>{const n=$("nicknameInput").value.trim();if(!n){$("nicknameError").textContent="請先輸入暱稱。";return;}nickname=n.slice(0,30);save();render()};$("copyPrompt").onclick=async()=>{try{await navigator.clipboard.writeText($("aiPrompt").value);$("copyStatus").textContent="已複製指令。"}catch(e){$("aiPrompt").select();$("copyStatus").textContent="請長按文字手動複製。"}};$("downloadAgain").onclick=$("export").onclick;try{const d=localStorage.getItem(STORAGE);if(d)load(JSON.parse(d));else{const prior=[LIFE_PREV_STORAGE,PREV_STORAGE,OLD_STORAGE].map(k=>{try{const raw=localStorage.getItem(k);if(!raw)return null;const x=JSON.parse(raw);return {x,covered:Object.keys(x.answers||{}).length}}catch(e){return null}}).filter(Boolean).sort((a,b)=>b.covered-a.covered)[0];if(prior){const r=importData(prior.x);save();$("notice").textContent="已保留之前 "+r.carried+" 題答案，還有 "+r.remaining+" 題未答。";}}}catch(e){$("notice").textContent="進度讀取失敗："+e.message}render();
 </script></body></html>
